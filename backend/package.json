@@ -1,0 +1,24 @@
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build:frontend": "cd .. && npm install && npm run build:production && cp -r dist/* public/",
+    "start": "node server.js",
+    "prebuild": "cd .. && npm install && npm run build:production && cp -r dist/* public/"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.6",
+    "crypto": "^1.0.1",
+    "dotenv": "^17.4.2",
+    "express": "^4.22.1",
+    "firebase-admin": "^13.8.0"
+  }
+}

@@ -1,0 +1,36 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Public read for audit logs (client filters visibility by visibility field)
+    match /auditLogs/{logId} {
+      allow read: if true;
+    }
+
+    // Giveaways: public read, backend-only writes
+    match /giveaways/{giveawayId} {
+      allow read: if true;
+      // Block client writes - backend handles via firebase-admin
+      allow write: if false;
+      
+      // Subcollections
+      match /entries/{entryId} {
+        allow read: if true;
+        allow write: if false;
+      }
+      match /tokens/{tokenId} {
+        allow read: if true;
+        allow write: if false;
+      }
+      match /comments/{commentId} {
+        allow read: if true;
+        allow write: if false;
+      }
+    }
+
+    // Settings: public read for global settings
+    match /settings/{settingId} {
+      allow read: if true;
+      allow write: if false;
+    }
+  }
+}

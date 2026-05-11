@@ -1,0 +1,35 @@
+# dependencies
+node_modules/
+
+# env files (ALL of them — never commit secrets)
+.env
+.env.local
+.env.*.local
+.env.production
+backend/.env
+
+# build output
+dist/
+backend/public/
+
+# service account keys (CRITICAL — never commit)
+serviceAccountKey.json
+backend/serviceAccountKey.json
+
+# editor
+.vscode/
+.idea/
+
+# logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Firebase
+.firebase/
+
+# MCP config
+mcp.json

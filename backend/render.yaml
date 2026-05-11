@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: darkfortune
+    env: node
+    region: oregon
+    plan: free
+    buildCommand: cd .. && npm install && npm run build:production && mkdir -p public && cp -r dist/* public/ && cp public/index.html . && cp -r public/assets ./assets && cp public/*.svg . && cp public/*.png . 2>/dev/null || true
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: GOOGLE_APPLICATION_CREDENTIALS
+        value: ./serviceAccountKey.json
+      - key: ALLOWED_ORIGINS
+        value: "*"
