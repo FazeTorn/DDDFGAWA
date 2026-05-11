@@ -5,7 +5,13 @@ const admin = require('firebase-admin');
 const path = require('path');
 
 // Initialize Firebase Admin SDK
-const serviceAccount = require(path.resolve(process.env.GOOGLE_APPLICATION_CREDENTIALS || './serviceAccountKey.json'));
+// Supports: FIREBASE_SERVICE_ACCOUNT env var (JSON string) OR serviceAccountKey.json file
+let serviceAccount;
+if (process.env.FIREBASE_SERVICE_ACCOUNT) {
+  serviceAccount = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT);
+} else {
+  serviceAccount = require(path.resolve(process.env.GOOGLE_APPLICATION_CREDENTIALS || './serviceAccountKey.json'));
+}
 
 admin.initializeApp({
   credential: admin.credential.cert(serviceAccount)
